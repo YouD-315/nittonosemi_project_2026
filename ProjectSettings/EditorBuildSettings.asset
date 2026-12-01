@@ -14,5 +14,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/twentyseven.unity
     guid: 5ad00fc4b21b32440b76f2832c214b4a
+  - enabled: 1
+    path: Assets/Scenes/Reward.unity
+    guid: 27170aebb3f3ad14db1686b4f41c44ba
+  - enabled: 1
+    path: Assets/Scenes/DeckEdit.unity
+    guid: c1454d711a3b5ff4ea5f31258b6e25f9
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

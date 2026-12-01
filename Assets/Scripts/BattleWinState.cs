@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class BattleWinState : BattleStateBase
 {
@@ -9,6 +11,14 @@ public class BattleWinState : BattleStateBase
     public override void OnEnter()
     {
         Debug.Log("===== 勝利！戦闘終了 =====");
-        // 将来的に勝利リザルトUIの表示などをここに追加できます
+
+        // 少し間を置いてから報酬画面へ（BattleStateBaseはMonoBehaviourではないので、Ownerにコルーチンを任せる）
+        Owner.StartCoroutine(GoToRewardRoutine());
+    }
+
+    private IEnumerator GoToRewardRoutine()
+    {
+        yield return new WaitForSeconds(1.5f);
+        SceneManager.LoadScene(SceneNames.Reward);
     }
 }

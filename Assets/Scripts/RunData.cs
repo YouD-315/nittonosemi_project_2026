@@ -8,25 +8,73 @@ using UnityEngine;
 /// </summary>
 public static class RunData
 {
+    // デッキ枚数のルール（下限・上限）
+    public const int MinDeckSize = 15;
+    public const int MaxDeckSize = 25;
+
     // 冒険中かどうか
     public static bool IsActive { get; private set; }
 
-    // 今のデッキ（1枚1要素）。報酬やデッキ編成で増減させる
+    // 今のデッキ（1枚1要素）。戦闘ではこれが山札になる
     public static List<CardData> Deck { get; private set; } = new List<CardData>();
+
+    // 控え（持っているけどデッキに入れていないカード）。報酬で手に入れたカードもここに入る
+    public static List<CardData> Collection { get; private set; } = new List<CardData>();
 
     // 次に戦う敵
     public static EnemyData NextEnemy { get; set; }
 
+    // デッキ枚数がルールの範囲内か
+    public static bool IsDeckSizeValid
+    {
+        get { return Deck.Count >= MinDeckSize && Deck.Count <= MaxDeckSize; }
+    }
+
     /// <summary>
     /// 新しい冒険を始める（ホーム画面から呼ぶ）
+    /// startingCollection は最初から控えに持っているカード（なければ null でOK）
     /// </summary>
-    public static void StartNewRun(DeckData startingDeck, EnemyData firstEnemy)
+    public static void StartNewRun(DeckData startingDeck, DeckData startingCollection, EnemyData firstEnemy)
     {
         Deck = startingDeck.ToCardList();
+        Collection = startingCollection != null ? startingCollection.ToCardList() : new List<CardData>();
         NextEnemy = firstEnemy;
         IsActive = true;
 
-        Debug.Log($"【冒険開始】デッキ {Deck.Count} 枚 / 最初の敵：{firstEnemy.EnemyName}");
+        Debug.Log($"【冒険開始】デッキ {Deck.Count} 枚 / 控え {Collection.Count} 枚 / 最初の敵：{firstEnemy.EnemyName}");
+    }
+
+    /// <summary>
+    /// 控えからデッキへ1枚移す。上限を超える・控えにないときは false
+    /// </summary>
+    public static bool MoveToDeck(CardData card)
+    {
+        if (Deck.Count >= MaxDeckSize)
+        {
+            return false;
+        }
+
+        if (!Collection.Remove(card))
+        {
+            return false;
+        }
+
+        Deck.Add(card);
+        return true;
+    }
+
+    /// <summary>
+    /// デッキから控えへ1枚移す。デッキにないときは false
+    /// </summary>
+    public static bool MoveToCollection(CardData card)
+    {
+        if (!Deck.Remove(card))
+        {
+            return false;
+        }
+
+        Collection.Add(card);
+        return true;
     }
 
     /// <summary>
@@ -35,6 +83,7 @@ public static class RunData
     public static void Clear()
     {
         Deck = new List<CardData>();
+        Collection = new List<CardData>();
         NextEnemy = null;
         IsActive = false;
     }

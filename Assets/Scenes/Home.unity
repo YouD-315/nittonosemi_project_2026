@@ -149,8 +149,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HomeMenu
   startingDeck: {fileID: 11400000, guid: 9437ce118029fb547911f349c0ad6f6a, type: 2}
+  startingCollection: {fileID: 11400000, guid: fcf7838209bdcca478d5cee0bca7db69, type: 2}
   firstEnemy: {fileID: 11400000, guid: 87de6e16684780f4ab938a7b67d08689, type: 2}
-  battleSceneName: twentyseven
 --- !u!4 &47414604
 Transform:
   m_ObjectHideFlags: 0

@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class BattleLoseState : BattleStateBase
 {
@@ -9,6 +11,16 @@ public class BattleLoseState : BattleStateBase
     public override void OnEnter()
     {
         Debug.Log("===== 敗北...ゲームオーバー =====");
-        // 将来的にゲームオーバーUIの表示などをここに追加できます
+
+        // ローグライク方式：負けたら冒険のデータを全部リセット
+        RunData.Clear();
+
+        Owner.StartCoroutine(GoToHomeRoutine());
+    }
+
+    private IEnumerator GoToHomeRoutine()
+    {
+        yield return new WaitForSeconds(1.5f);
+        SceneManager.LoadScene(SceneNames.Home);
     }
 }

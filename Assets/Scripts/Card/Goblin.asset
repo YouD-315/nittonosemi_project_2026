@@ -18,5 +18,4 @@ MonoBehaviour:
   maxMana: 3
   usableCards:
   - {fileID: 11400000, guid: 9b5b37996ffe9d94c92f0451e07753ec, type: 2}
-  - {fileID: 11400000, guid: 24cd900aaf92f534cae278bc3a6fc0ec, type: 2}
   - {fileID: 11400000, guid: aeb9687c4bc1252458db4f39f99ca0ec, type: 2}

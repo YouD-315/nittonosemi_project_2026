@@ -14,10 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeckData
   entries:
   - card: {fileID: 11400000, guid: 9b5b37996ffe9d94c92f0451e07753ec, type: 2}
-    count: 6
+    count: 3
   - card: {fileID: 11400000, guid: 24cd900aaf92f534cae278bc3a6fc0ec, type: 2}
     count: 5
   - card: {fileID: 11400000, guid: 2b59955309b6c944eb785e744d72791a, type: 2}
     count: 4
   - card: {fileID: 11400000, guid: aeb9687c4bc1252458db4f39f99ca0ec, type: 2}
     count: 5
+  - card: {fileID: 11400000, guid: 8db8136ce572d5d4f94db7e5c55d7bc9, type: 2}
+    count: 3
+  - card: {fileID: 11400000, guid: de3f1c96db928a24dafefd96d3fdfa6d, type: 2}
+    count: 3
