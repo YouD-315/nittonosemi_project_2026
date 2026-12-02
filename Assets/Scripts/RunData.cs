@@ -78,6 +78,15 @@ public static class RunData
     }
 
     /// <summary>
+    /// 報酬などで手に入れたカードを控えに1枚加える
+    /// </summary>
+    public static void AddToCollection(CardData card)
+    {
+        Collection.Add(card);
+        Debug.Log($"【報酬】{card.cardName} を手に入れた！（控え {Collection.Count} 枚）");
+    }
+
+    /// <summary>
     /// 冒険のデータを全部消す（負けたとき・ホームに戻ったとき）
     /// </summary>
     public static void Clear()
