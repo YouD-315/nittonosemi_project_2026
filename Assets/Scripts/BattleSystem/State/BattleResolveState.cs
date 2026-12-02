@@ -48,9 +48,16 @@ public class BattleResolveState : BattleStateBase
             Debug.Log($"【発動】{action.User.name} の {action.CardData.cardName}！");
 
             // カード効果の実行
-            foreach (CardEffect effect in action.CardData.Effects)
+            foreach (CardData.EffectEntry entry in action.CardData.EffectEntries)
             {
-                effect.Execute(action.User, action.Target, Owner);
+                if (entry.effect == null)
+                {
+                    Debug.LogWarning($"{action.CardData.cardName} の効果が空欄です");
+                    continue;
+                }
+
+                // 効果の数値はカード側（entry.value）から渡す
+                entry.effect.Execute(action.User, action.Target, Owner, entry.value);
             }
 
             // プレイヤーのカードなら墓地へ送る

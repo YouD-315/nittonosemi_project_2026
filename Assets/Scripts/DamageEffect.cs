@@ -3,9 +3,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "NewDamageEffect", menuName = "Card Game/Effect/Damage")]
 public class DamageEffect : CardEffect
 {
-    [SerializeField] int damageValue = 3;
-
-    public override void Execute(Character user, Character target, BattleSystem battleSystem)
+    // value ＝ 与えるダメージ量（カード側で決める）
+    public override void Execute(Character user, Character target, BattleSystem battleSystem, int value)
     {
         if (target == null)
         {
@@ -13,7 +12,6 @@ public class DamageEffect : CardEffect
             return;
         }
 
-        // ▼ ここを変更：直接 target.Hp を引くのをやめ、TakeDamageに任せる
-        target.TakeDamage(damageValue);
+        target.TakeDamage(value);
     }
 }

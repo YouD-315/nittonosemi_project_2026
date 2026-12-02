@@ -3,9 +3,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "NewDrawEffect", menuName = "Card Game/Effect/Draw")]
 public class DrawEffect : CardEffect
 {
-    [SerializeField] int drawCount = 1;
-
-    public override void Execute(Character user, Character target, BattleSystem battleSystem)
+    // value ＝ 引く枚数（カード側で決める）
+    public override void Execute(Character user, Character target, BattleSystem battleSystem, int value)
     {
         // 山札（Deck）を持っているのはプレイヤーだけなので、敵が使った場合は何もしない
         if (!(user is Player))
@@ -14,11 +13,11 @@ public class DrawEffect : CardEffect
             return;
         }
 
-        for (int i = 0; i < drawCount; i++)
+        for (int i = 0; i < value; i++)
         {
             battleSystem.Deck.DrawToHand();
         }
 
-        Debug.Log($"{user.name} はカードを {drawCount} 枚引いた！");
+        Debug.Log($"{user.name} はカードを {value} 枚引いた！");
     }
 }

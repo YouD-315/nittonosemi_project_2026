@@ -21,3 +21,8 @@ MonoBehaviour:
   effects:
   - {fileID: 11400000, guid: e817c617f1ddd3a41bc222d853893b4f, type: 2}
   - {fileID: 11400000, guid: e817c617f1ddd3a41bc222d853893b4f, type: 2}
+  effectEntries:
+  - effect: {fileID: 11400000, guid: e817c617f1ddd3a41bc222d853893b4f, type: 2}
+    value: 3
+  - effect: {fileID: 11400000, guid: e817c617f1ddd3a41bc222d853893b4f, type: 2}
+    value: 3

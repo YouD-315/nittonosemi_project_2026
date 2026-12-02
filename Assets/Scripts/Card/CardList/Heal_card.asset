@@ -18,5 +18,6 @@ MonoBehaviour:
   speed: 1
   cardImage: {fileID: -9218798455616801022, guid: 22d90ea894d8f31418d1109d4093af2a, type: 3}
   cardType: 1
-  effects:
-  - {fileID: 11400000, guid: 516f70ce2c4e96642be7430de4ad949e, type: 2}
+  effectEntries:
+  - effect: {fileID: 11400000, guid: 516f70ce2c4e96642be7430de4ad949e, type: 2}
+    value: 5

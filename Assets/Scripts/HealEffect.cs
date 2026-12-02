@@ -3,9 +3,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "NewHealEffect", menuName = "Card Game/Effect/Heal")]
 public class HealEffect : CardEffect
 {
-    [SerializeField] int healValue = 3;
-
-    public override void Execute(Character user, Character target, BattleSystem battleSystem)
+    // value ＝ 回復量（カード側で決める）
+    public override void Execute(Character user, Character target, BattleSystem battleSystem, int value)
     {
         if (user == null)
         {
@@ -13,7 +12,7 @@ public class HealEffect : CardEffect
             return;
         }
 
-        user.Hp += healValue;
-        Debug.Log($"{user.name} のHPが {healValue} 回復！（現在HP: {user.Hp}）");
+        user.Hp += value;
+        Debug.Log($"{user.name} のHPが {value} 回復！（現在HP: {user.Hp}）");
     }
 }

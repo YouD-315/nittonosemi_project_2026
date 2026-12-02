@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: Draw_card
   m_EditorClassIdentifier: Assembly-CSharp::CardData
   cardName: "\u30C9\u30ED\u30FC"
-  description: "\u30AB\u30FC\u30C9\u3092\u4E00\u679A\u5F15\u304F"
+  description: "\u30AB\u30FC\u30C9\u3092\u4E8C\u679A\u5F15\u304F"
   cost: 1
   speed: 9
   cardImage: {fileID: 0}
   cardType: 1
-  effects:
-  - {fileID: 11400000, guid: 8cce58ac4b1a8204aa1808fdd16e1b9b, type: 2}
+  effectEntries:
+  - effect: {fileID: 11400000, guid: 8cce58ac4b1a8204aa1808fdd16e1b9b, type: 2}
+    value: 2

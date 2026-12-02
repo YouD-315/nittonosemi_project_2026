@@ -24,10 +24,21 @@ public class CardData : ScriptableObject
 
     public CardType cardType;
 
-    [SerializeField] List<CardEffect> effects = new List<CardEffect>();
-
-    public List<CardEffect> Effects
+    /// <summary>
+    /// 効果1つ分：「何をするか（effect）」と「どれくらいするか（value）」の組
+    /// </summary>
+    [System.Serializable]
+    public class EffectEntry
     {
-        get { return effects; }
+        public CardEffect effect;
+        public int value = 3;
+    }
+
+    [Header("効果（上から順に発動）")]
+    [SerializeField] List<EffectEntry> effectEntries = new List<EffectEntry>();
+
+    public List<EffectEntry> EffectEntries
+    {
+        get { return effectEntries; }
     }
 }

@@ -3,9 +3,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "NewGuardEffect", menuName = "Card Game/Effect/Guard")]
 public class GuardEffect : CardEffect
 {
-    [SerializeField] int guardValue = 3;
-
-    public override void Execute(Character user, Character target, BattleSystem battleSystem)
+    // value ＝ 得るシールドの量（カード側で決める）
+    public override void Execute(Character user, Character target, BattleSystem battleSystem, int value)
     {
         if (user == null)
         {
@@ -13,7 +12,7 @@ public class GuardEffect : CardEffect
             return;
         }
 
-        user.Guard += guardValue;
-        Debug.Log($"{user.name} がシールドを {guardValue} 獲得！（現在Guard: {user.Guard}）");
+        user.Guard += value;
+        Debug.Log($"{user.name} がシールドを {value} 獲得！（現在Guard: {user.Guard}）");
     }
 }
