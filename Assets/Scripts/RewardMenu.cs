@@ -3,60 +3,52 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// 報酬画面。候補の中からランダムに3枚並べ、1枚選ぶと控え（所持カード）に加えてデッキ編成へ進む。
+/// 報酬画面。倒した敵（EnemyData）の報酬カードの候補からランダムに何枚か選び、
+/// 全部を控え（所持カード）に加えて、手に入れたカードを並べて見せる。
 /// </summary>
 public class RewardMenu : MonoBehaviour
 {
-    [SerializeField] List<CardData> rewardPool = new List<CardData>(); // 報酬に出てくる可能性のあるカード
-    [SerializeField] int choiceCount = 3;                              // 並べる枚数
-    [SerializeField] DeckEditCard cardPrefab;                          // 編成画面と同じカード絵のプレハブ
-    [SerializeField] Transform choiceParent;                           // カードを並べる親（Horizontal Layout Group付き）
-
-    bool hasChosen = false; // 2回押されて2枚もらえないようにする
+    [SerializeField] DeckEditCard cardPrefab;   // 編成画面と同じカード絵のプレハブ
+    [SerializeField] Transform rewardParent;    // 手に入れたカードを並べる親（Horizontal Layout Group付き）
 
     void Start()
     {
-        ShowChoices();
+        GiveRewards();
     }
 
     /// <summary>
-    /// 候補からランダムに choiceCount 枚選んで並べる（同じカードは重ならない）
+    /// 倒した敵の候補から、1枚ずつランダムに引いて控えに加える（同じカードが2枚出ることもある）
     /// </summary>
-    void ShowChoices()
+    void GiveRewards()
     {
-        // 元のリストを崩さないようにコピーしてからシャッフルする
-        List<CardData> pool = new List<CardData>(rewardPool);
-        for (int i = pool.Count - 1; i > 0; i--)
+        // 今はまだ「次の敵」を変えていないので、NextEnemy ＝ さっき倒した敵
+        EnemyData defeatedEnemy = RunData.NextEnemy;
+        if (defeatedEnemy == null)
         {
-            int j = Random.Range(0, i + 1);
-            CardData temp = pool[i];
-            pool[i] = pool[j];
-            pool[j] = temp;
-        }
-
-        int count = Mathf.Min(choiceCount, pool.Count);
-        for (int i = 0; i < count; i++)
-        {
-            DeckEditCard cardView = Instantiate(cardPrefab, choiceParent);
-            cardView.Setup(pool[i], 0, OnChooseCard); // 枚数0 → ×バッジを出さない
-        }
-    }
-
-    // カードが選ばれた → 控えに加えてデッキ編成へ
-    void OnChooseCard(CardData card)
-    {
-        if (hasChosen)
-        {
+            Debug.LogWarning("倒した敵の情報がありません（Homeから始めてください）");
             return;
         }
-        hasChosen = true;
 
-        RunData.AddToCollection(card);
-        SceneManager.LoadScene(SceneNames.DeckEdit);
+        List<CardData> pool = defeatedEnemy.RewardPool;
+        if (pool.Count == 0)
+        {
+            Debug.LogWarning($"{defeatedEnemy.EnemyName} の Reward Pool が空です");
+            return;
+        }
+
+        for (int i = 0; i < defeatedEnemy.RewardCount; i++)
+        {
+            CardData card = pool[Random.Range(0, pool.Count)];
+            RunData.AddToCollection(card);
+
+            // 見せるだけなので、クリックしたときの処理は null（何もしない）
+            DeckEditCard cardView = Instantiate(cardPrefab, rewardParent);
+            cardView.Setup(card, 0, null); // 枚数0 → ×バッジを出さない
+        }
     }
 
     /// <summary>
-    /// 「スキップ」ボタンの OnClick から呼ぶ（何ももらわずに進む）
+    /// 「次へ」ボタンの OnClick から呼ぶ
     /// </summary>
     public void OnClickNextBattle()
     {

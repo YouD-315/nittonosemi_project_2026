@@ -14,9 +14,15 @@ public class EnemyData : ScriptableObject
     [SerializeField] int maxMana = 3;
     [SerializeField] List<CardData> usableCards = new List<CardData>();
 
+    [Header("報酬")]
+    [SerializeField] List<CardData> rewardPool = new List<CardData>(); // 倒したときに手に入るカードの候補
+    [SerializeField] int rewardCount = 3;                              // 手に入る枚数
+
     public string EnemyName { get { return enemyName; } }
     public Sprite Sprite { get { return sprite; } }
     public int MaxHp { get { return maxHp; } }
     public int MaxMana { get { return maxMana; } }
     public List<CardData> UsableCards { get { return usableCards; } }
+    public List<CardData> RewardPool { get { return rewardPool; } }
+    public int RewardCount { get { return rewardCount; } }
 }

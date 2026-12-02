@@ -19,3 +19,8 @@ MonoBehaviour:
   usableCards:
   - {fileID: 11400000, guid: 9b5b37996ffe9d94c92f0451e07753ec, type: 2}
   - {fileID: 11400000, guid: aeb9687c4bc1252458db4f39f99ca0ec, type: 2}
+  rewardPool:
+  - {fileID: 11400000, guid: de3f1c96db928a24dafefd96d3fdfa6d, type: 2}
+  - {fileID: 11400000, guid: 8db8136ce572d5d4f94db7e5c55d7bc9, type: 2}
+  - {fileID: 11400000, guid: 1184a8e698f21294d8cf9f6eca41768f, type: 2}
+  rewardCount: 3
