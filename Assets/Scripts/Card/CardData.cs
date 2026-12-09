@@ -32,6 +32,9 @@ public class CardData : ScriptableObject
     {
         public CardEffect effect;
         public int value = 3;
+
+        [Tooltip("毒・バフなど、続く効果のターン数。それ以外の効果では使わない")]
+        public int turns = 0;
     }
 
     [Header("効果（上から順に発動）")]

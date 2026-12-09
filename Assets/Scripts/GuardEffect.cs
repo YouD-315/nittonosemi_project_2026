@@ -1,10 +1,10 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewGuardEffect", menuName = "Card Game/Effect/Guard")]
 public class GuardEffect : CardEffect
 {
     // value ＝ 得るシールドの量（カード側で決める）
-    public override void Execute(Character user, Character target, BattleSystem battleSystem, int value)
+    public override void Execute(Character user, Character target, BattleSystem battleSystem, int value, int turns)
     {
         if (user == null)
         {

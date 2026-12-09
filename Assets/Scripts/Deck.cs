@@ -128,4 +128,23 @@ public class Deck : MonoBehaviour
     {
         get { return cards.Count; }
     }
+
+    // 手札（カードの枚数を数える効果などで使う）
+    public Hand Hand
+    {
+        get { return hand; }
+    }
+
+    /// <summary>
+    /// 山札に残っているカードの中身（CardData）を一覧で返す
+    /// </summary>
+    public List<CardData> GetCardDataList()
+    {
+        List<CardData> list = new List<CardData>();
+        foreach (CardObj card in cards)
+        {
+            list.Add(card.Data);
+        }
+        return list;
+    }
 }

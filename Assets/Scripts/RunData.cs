@@ -21,8 +21,28 @@ public static class RunData
     // 控え（持っているけどデッキに入れていないカード）。報酬で手に入れたカードもここに入る
     public static List<CardData> Collection { get; private set; } = new List<CardData>();
 
-    // 次に戦う敵
-    public static EnemyData NextEnemy { get; set; }
+    // 挑戦中のクエストと、今何戦目か（0から数える）
+    public static QuestData CurrentQuest { get; private set; }
+    public static int BattleIndex { get; private set; }
+
+    // 今戦う（＝報酬画面では、さっき倒した）敵。クエストの敵リストの BattleIndex 番目
+    public static EnemyData CurrentEnemy
+    {
+        get
+        {
+            if (CurrentQuest == null || BattleIndex >= CurrentQuest.Enemies.Count)
+            {
+                return null;
+            }
+            return CurrentQuest.Enemies[BattleIndex];
+        }
+    }
+
+    // クエストの敵を全員倒したか
+    public static bool IsQuestCleared
+    {
+        get { return CurrentQuest != null && BattleIndex >= CurrentQuest.Enemies.Count; }
+    }
 
     // デッキ枚数がルールの範囲内か
     public static bool IsDeckSizeValid
@@ -34,14 +54,32 @@ public static class RunData
     /// 新しい冒険を始める（ホーム画面から呼ぶ）
     /// startingCollection は最初から控えに持っているカード（なければ null でOK）
     /// </summary>
-    public static void StartNewRun(DeckData startingDeck, DeckData startingCollection, EnemyData firstEnemy)
+    public static void StartNewRun(DeckData startingDeck, DeckData startingCollection, QuestData quest)
     {
         Deck = startingDeck.ToCardList();
         Collection = startingCollection != null ? startingCollection.ToCardList() : new List<CardData>();
-        NextEnemy = firstEnemy;
+        CurrentQuest = quest;
+        BattleIndex = 0;
         IsActive = true;
 
-        Debug.Log($"【冒険開始】デッキ {Deck.Count} 枚 / 控え {Collection.Count} 枚 / 最初の敵：{firstEnemy.EnemyName}");
+        Debug.Log($"【冒険開始】{quest.QuestName}（敵 {quest.Enemies.Count} 体）/ デッキ {Deck.Count} 枚 / 控え {Collection.Count} 枚");
+    }
+
+    /// <summary>
+    /// 次の敵に進む（報酬画面で「次へ」を押したときに呼ぶ）
+    /// </summary>
+    public static void AdvanceToNextBattle()
+    {
+        BattleIndex++;
+
+        if (IsQuestCleared)
+        {
+            Debug.Log($"【クエストクリア】{CurrentQuest.QuestName}");
+        }
+        else
+        {
+            Debug.Log($"【次の戦い】{BattleIndex + 1} 戦目：{CurrentEnemy.EnemyName}");
+        }
     }
 
     /// <summary>
@@ -93,7 +131,8 @@ public static class RunData
     {
         Deck = new List<CardData>();
         Collection = new List<CardData>();
-        NextEnemy = null;
+        CurrentQuest = null;
+        BattleIndex = 0;
         IsActive = false;
     }
 

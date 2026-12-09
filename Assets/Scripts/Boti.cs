@@ -29,4 +29,17 @@ public class Boti : MonoBehaviour
 
         return collectedCards;
     }
+
+    /// <summary>
+    /// 墓地にあるカードの中身（CardData）を一覧で返す（カードは動かさない）
+    /// </summary>
+    public List<CardData> GetCardDataList()
+    {
+        List<CardData> list = new List<CardData>();
+        foreach (CardObj card in GetComponentsInChildren<CardObj>(true))
+        {
+            list.Add(card.Data);
+        }
+        return list;
+    }
 }

@@ -18,10 +18,10 @@ public class Enemy : Character
 
     protected override void Awake()
     {
-        // 冒険中なら、RunDataで指定された「次の敵」を使う
-        if (RunData.IsActive && RunData.NextEnemy != null)
+        // 冒険中なら、クエストの「今戦う敵」を使う
+        if (RunData.IsActive && RunData.CurrentEnemy != null)
         {
-            enemyData = RunData.NextEnemy;
+            enemyData = RunData.CurrentEnemy;
         }
 
         if (enemyData == null)

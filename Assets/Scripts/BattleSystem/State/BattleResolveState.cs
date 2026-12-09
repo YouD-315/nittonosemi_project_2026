@@ -56,8 +56,8 @@ public class BattleResolveState : BattleStateBase
                     continue;
                 }
 
-                // 効果の数値はカード側（entry.value）から渡す
-                entry.effect.Execute(action.User, action.Target, Owner, entry.value);
+                // 効果の数値・ターン数はカード側（entry）から渡す
+                entry.effect.Execute(action.User, action.Target, Owner, entry.value, entry.turns);
             }
 
             // プレイヤーのカードなら墓地へ送る
@@ -83,6 +83,24 @@ public class BattleResolveState : BattleStateBase
                 Owner.ChangeState(Owner.LoseState);
                 yield break; // コルーチンをここで即座に終了
             }
+        }
+
+        // ===== ターンの終わり：毒などの処理 =====
+        Owner.Player.OnTurnEnd();
+        Owner.Enemy.OnTurnEnd();
+
+        if (Owner.Enemy.Hp <= 0)
+        {
+            CleanupAndFinish();
+            Owner.ChangeState(Owner.WinState);
+            yield break;
+        }
+
+        if (Owner.Player.Hp <= 0)
+        {
+            CleanupAndFinish();
+            Owner.ChangeState(Owner.LoseState);
+            yield break;
         }
 
         // 全カードの処理が終わり、決着がつかなければ次ターンへ

@@ -1,10 +1,10 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewDrawEffect", menuName = "Card Game/Effect/Draw")]
 public class DrawEffect : CardEffect
 {
     // value ＝ 引く枚数（カード側で決める）
-    public override void Execute(Character user, Character target, BattleSystem battleSystem, int value)
+    public override void Execute(Character user, Character target, BattleSystem battleSystem, int value, int turns)
     {
         // 山札（Deck）を持っているのはプレイヤーだけなので、敵が使った場合は何もしない
         if (!(user is Player))

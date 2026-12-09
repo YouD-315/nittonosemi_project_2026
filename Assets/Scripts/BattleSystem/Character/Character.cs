@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Character : MonoBehaviour
@@ -80,4 +81,127 @@ public class Character : MonoBehaviour
         Debug.Log($"{name} が {damage} ダメージを受けた！（消費後Guard: {guard}, 残りHP: {hp}）");
     }
     // ▲ ここまで追加
+
+    // ===== 状態異常（毒など、数ターン続く効果） =====
+
+    /// <summary>
+    /// 数ターン続く効果1つ分：「量」と「残りターン数」
+    /// </summary>
+    class TimedStatus
+    {
+        public int amount;
+        public int turnsLeft;
+
+        public TimedStatus(int amount, int turnsLeft)
+        {
+            this.amount = amount;
+            this.turnsLeft = turnsLeft;
+        }
+    }
+
+    // かかっている毒（重ねがけしたら1つずつ別々に数える）
+    List<TimedStatus> poisons = new List<TimedStatus>();
+
+    // かかっている攻撃力アップ（こちらも1つずつ別々に数える）
+    List<TimedStatus> attackBuffs = new List<TimedStatus>();
+
+    /// <summary>
+    /// 今の毒の合計（＝次のターン終わりに受けるダメージ）
+    /// </summary>
+    public int PoisonDamage
+    {
+        get { return SumAmount(poisons); }
+    }
+
+    /// <summary>
+    /// 今の攻撃力アップの合計（＝攻撃ダメージに足される量）
+    /// </summary>
+    public int AttackBonus
+    {
+        get { return SumAmount(attackBuffs); }
+    }
+
+    // リストの中の amount を全部足す
+    int SumAmount(List<TimedStatus> list)
+    {
+        int total = 0;
+        foreach (TimedStatus status in list)
+        {
+            total += status.amount;
+        }
+        return total;
+    }
+
+    // リストの中の残りターンを1ずつ減らし、0になったものを消す
+    void TickDown(List<TimedStatus> list)
+    {
+        foreach (TimedStatus status in list)
+        {
+            status.turnsLeft--;
+        }
+        list.RemoveAll(status => status.turnsLeft <= 0);
+    }
+
+    /// <summary>
+    /// 攻撃力アップを受ける：turns ターンの間、攻撃ダメージが amount 増える
+    /// </summary>
+    public void AddAttackBuff(int amount, int turns)
+    {
+        if (amount <= 0 || turns <= 0)
+        {
+            return;
+        }
+
+        attackBuffs.Add(new TimedStatus(amount, turns));
+        Debug.Log($"{name} の攻撃力が {amount} 上がった！（{turns} ターン）");
+    }
+
+    /// <summary>
+    /// 毒を受ける：ターンの終わりに damage ずつ、turns ターンの間ダメージ
+    /// </summary>
+    public void AddPoison(int damage, int turns)
+    {
+        if (damage <= 0 || turns <= 0)
+        {
+            return;
+        }
+
+        poisons.Add(new TimedStatus(damage, turns));
+        Debug.Log($"{name} は毒を受けた！（毎ターン {damage} ダメージ × {turns} ターン）");
+    }
+
+    /// <summary>
+    /// シールドを無視して、HPに直接ダメージを与える（毒用）
+    /// </summary>
+    public void TakeDirectDamage(int damage)
+    {
+        Hp -= damage; // Hp の set で 0 未満にならないよう制限される
+        Debug.Log($"{name} は {damage} の直接ダメージを受けた！（残りHP: {hp}）");
+    }
+
+    /// <summary>
+    /// ターンの終わりに呼ぶ：毒のダメージを受けて、毒・バフの残りターンを1減らす
+    /// </summary>
+    public void OnTurnEnd()
+    {
+        int poisonDamage = PoisonDamage;
+        if (poisonDamage > 0)
+        {
+            Debug.Log($"{name} は毒で苦しんでいる…");
+            TakeDirectDamage(poisonDamage);
+        }
+
+        TickDown(poisons);
+        if (poisonDamage > 0)
+        {
+            Debug.Log($"{name} の毒：残り {poisons.Count} 個（次のダメージ {PoisonDamage}）");
+        }
+
+        int bonusBefore = AttackBonus;
+        TickDown(attackBuffs);
+        if (bonusBefore > 0 && AttackBonus < bonusBefore)
+        {
+            Debug.Log($"{name} の攻撃力アップが切れた（今の上昇量: {AttackBonus}）");
+        }
+    }
 }

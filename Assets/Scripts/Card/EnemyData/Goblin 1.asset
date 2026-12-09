@@ -10,15 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: adc47004a8e817c4e8afbe710a573ba3, type: 3}
-  m_Name: Goblin
+  m_Name: Goblin 1
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: "\u30B4\u30D6\u30EA\u30F3"
   sprite: {fileID: -6646104502510559206, guid: 61ecc97434b46054ba3d941ded46df09, type: 3}
-  maxHp: 20
+  maxHp: 15
   maxMana: 3
   usableCards:
   - {fileID: 11400000, guid: 9b5b37996ffe9d94c92f0451e07753ec, type: 2}
   - {fileID: 11400000, guid: aeb9687c4bc1252458db4f39f99ca0ec, type: 2}
+  - {fileID: 11400000, guid: de3f1c96db928a24dafefd96d3fdfa6d, type: 2}
+  - {fileID: 11400000, guid: 2b59955309b6c944eb785e744d72791a, type: 2}
   rewardPool:
   - {fileID: 11400000, guid: de3f1c96db928a24dafefd96d3fdfa6d, type: 2}
   - {fileID: 11400000, guid: 8db8136ce572d5d4f94db7e5c55d7bc9, type: 2}

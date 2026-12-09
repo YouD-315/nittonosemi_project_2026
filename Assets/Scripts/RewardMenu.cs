@@ -21,8 +21,8 @@ public class RewardMenu : MonoBehaviour
     /// </summary>
     void GiveRewards()
     {
-        // 今はまだ「次の敵」を変えていないので、NextEnemy ＝ さっき倒した敵
-        EnemyData defeatedEnemy = RunData.NextEnemy;
+        // 「次へ」を押すまでは BattleIndex を進めないので、CurrentEnemy ＝ さっき倒した敵
+        EnemyData defeatedEnemy = RunData.CurrentEnemy;
         if (defeatedEnemy == null)
         {
             Debug.LogWarning("倒した敵の情報がありません（Homeから始めてください）");
@@ -52,7 +52,17 @@ public class RewardMenu : MonoBehaviour
     /// </summary>
     public void OnClickNextBattle()
     {
-        SceneManager.LoadScene(SceneNames.DeckEdit);
+        RunData.AdvanceToNextBattle();
+
+        // 敵を全員倒したらクエストクリア、まだ残っていればデッキ編成へ
+        if (RunData.IsQuestCleared)
+        {
+            SceneManager.LoadScene(SceneNames.QuestClear);
+        }
+        else
+        {
+            SceneManager.LoadScene(SceneNames.DeckEdit);
+        }
     }
 
     /// <summary>
