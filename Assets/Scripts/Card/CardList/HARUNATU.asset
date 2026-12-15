@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: HARUNATU
   m_EditorClassIdentifier: Assembly-CSharp::CardData
   cardName: "\u82B1\u98A8"
-  description: 
-  cost: 3
+  description: "\u5893\u5730\u306B\u300C\u6625\u98A8\u300D\u3068\u300C\u590F\u98A8\u300D\u304C\u3042\u308B\u306A\u3089\u4F7F\u3048\u308B\u3002\n\u76F8\u624B\u306B6\u30C0\u30E1\u30FC\u30B8\u3002\uFF11\u30C9\u30ED\u30FC\u3001\uFF13\u56DE\u5FA9\u3059\u308B\u3002"
+  cost: 2
   speed: 3
   cardImage: {fileID: 0}
   cardType: 0

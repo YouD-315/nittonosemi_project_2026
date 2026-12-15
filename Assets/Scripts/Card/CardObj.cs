@@ -52,6 +52,12 @@ public void Setup(CardData data)
 
     public void OnPointerClick(PointerEventData eventData)
 {
+    // カード選択中以外（解決中・勝敗が決まったあと）は、クリックを受け付けない
+    if (!battleSystem.IsCardSelectPhase)
+    {
+        return;
+    }
+
     if (!isSelected)
     {
         if (battleSystem.CurrentMana < Cost)

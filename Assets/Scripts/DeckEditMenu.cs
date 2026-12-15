@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -155,6 +155,8 @@ public class DeckEditMenu : MonoBehaviour
         {
             return;
         }
+
+        Debug.Log($"【シーン移動】DeckEditMenu → {SceneNames.Battle}");
 
         SceneManager.LoadScene(SceneNames.Battle);
     }

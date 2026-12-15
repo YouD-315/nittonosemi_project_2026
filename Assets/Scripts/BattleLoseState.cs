@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -21,6 +21,7 @@ public class BattleLoseState : BattleStateBase
     private IEnumerator GoToHomeRoutine()
     {
         yield return new WaitForSeconds(1.5f);
+        Debug.Log($"【シーン移動】BattleLoseState → {SceneNames.Home}");
         SceneManager.LoadScene(SceneNames.Home);
     }
 }

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -57,10 +57,12 @@ public class RewardMenu : MonoBehaviour
         // 敵を全員倒したらクエストクリア、まだ残っていればデッキ編成へ
         if (RunData.IsQuestCleared)
         {
+            Debug.Log($"【シーン移動】RewardMenu → {SceneNames.QuestClear}");
             SceneManager.LoadScene(SceneNames.QuestClear);
         }
         else
         {
+            Debug.Log($"【シーン移動】RewardMenu → {SceneNames.DeckEdit}");
             SceneManager.LoadScene(SceneNames.DeckEdit);
         }
     }
@@ -71,6 +73,7 @@ public class RewardMenu : MonoBehaviour
     public void OnClickBackToHome()
     {
         RunData.Clear();
+        Debug.Log($"【シーン移動】RewardMenu → {SceneNames.Home}");
         SceneManager.LoadScene(SceneNames.Home);
     }
 }

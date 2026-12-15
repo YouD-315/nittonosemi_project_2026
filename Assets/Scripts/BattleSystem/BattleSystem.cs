@@ -21,6 +21,12 @@ public class BattleSystem : MonoBehaviour
 
     public BattlePlayerDrawState PlayerDrawState { get { return playerDrawState; } }
 
+    // 今の状態（調査用のログなどで使う）
+    public BattleStateBase CurrentState { get { return currentState; } }
+
+    // 今がカード選択中か（この間だけ、手札の選択や「選択決定」を受け付ける）
+    public bool IsCardSelectPhase { get { return currentState == cardSelectedState; } }
+
     [SerializeField] Deck deck;
 
     [SerializeField] Boti boti;

@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
@@ -12,6 +12,7 @@ public class HomeMenu : MonoBehaviour
     /// </summary>
     public void OnClickStart()
     {
+        Debug.Log($"【シーン移動】HomeMenu → {SceneNames.QuestSelect}");
         SceneManager.LoadScene(SceneNames.QuestSelect);
     }
 }

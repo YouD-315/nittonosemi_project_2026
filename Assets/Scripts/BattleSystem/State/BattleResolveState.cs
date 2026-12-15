@@ -70,6 +70,7 @@ public class BattleResolveState : BattleStateBase
             yield return new WaitForSeconds(1.0f);
 
             // 勝敗判定チェック
+            Debug.Log($"【調査】勝敗チェック（敵HP {Owner.Enemy.Hp} / プレイヤーHP {Owner.Player.Hp}）");
             if (Owner.Enemy.Hp <= 0)
             {
                 CleanupAndFinish();

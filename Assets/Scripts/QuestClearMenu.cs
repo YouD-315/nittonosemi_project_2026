@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -23,6 +23,7 @@ public class QuestClearMenu : MonoBehaviour
     public void OnClickBackToHome()
     {
         RunData.Clear();
+        Debug.Log($"【シーン移動】QuestClearMenu → {SceneNames.Home}");
         SceneManager.LoadScene(SceneNames.Home);
     }
 }

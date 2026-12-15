@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
@@ -22,6 +22,7 @@ public class QuestSelectMenu : MonoBehaviour
         }
 
         RunData.StartNewRun(startingDeck, startingCollection, quest);
+        Debug.Log($"【シーン移動】QuestSelectMenu → {SceneNames.DeckEdit}");
         SceneManager.LoadScene(SceneNames.DeckEdit);
     }
 
@@ -30,6 +31,7 @@ public class QuestSelectMenu : MonoBehaviour
     /// </summary>
     public void OnClickBack()
     {
+        Debug.Log($"【シーン移動】QuestSelectMenu → {SceneNames.Home}");
         SceneManager.LoadScene(SceneNames.Home);
     }
 }
